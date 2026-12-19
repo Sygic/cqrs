@@ -2,7 +2,7 @@
     "name": "sygic/cqrs",
     "type": "library",
     "description": "CQRS library",
-    "version": "0.8.5",
+    "version": "0.8.6",
     "license": "MIT",
     "keywords": [
         "pauci",
@@ -17,7 +17,7 @@
         "sort-packages": true
     },
     "require": {
-        "php": "^8.3 || ^8.4 || ^8.5",
+        "php": "^8.4 || ^8.5 || ^8.6",
         "ext-json": "*",
         "psr/clock": "^1.0",
         "psr/container": "^1.0 || ^2.0",

@@ -7,7 +7,7 @@ use Rector\Config\RectorConfig;
 use Rector\Privatization;
 
 return RectorConfig::configure()
-    ->withPhpSets(php83: true)
+    ->withPhpSets(php84: true)
     ->withAttributesSets(phpunit: true)
     ->withPaths([
         __DIR__ . '/src',

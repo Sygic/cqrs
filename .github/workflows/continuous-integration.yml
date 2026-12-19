@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.34.1
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ env.default_php }}
           coverage: none
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.34.1
+      - uses: shivammathur/setup-php@v2
         with:
           coverage: none
           php-version: ${{ env.default_php }}
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-versions: ['8.4', '8.5']
+        php-versions: ['8.4', '8.5', '8.6']
       max-parallel: 1
 
     services:
@@ -52,7 +52,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.34.1
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: "${{ matrix.php-versions }}"
           coverage: xdebug
@@ -65,7 +65,7 @@ jobs:
     name: Run Rector on PHP
     steps:
       - uses: actions/checkout@v4.2.2
-      - uses: shivammathur/setup-php@2.34.1
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ env.default_php }}
           tools: composer
