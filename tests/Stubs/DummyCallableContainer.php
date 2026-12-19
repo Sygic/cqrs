@@ -14,7 +14,7 @@ final class DummyCallableContainer implements ContainerInterface
     #[\Override]
     public function get(string $id): callable
     {
-        return fn () => $id;
+        return fn (): string => $id;
     }
 
     #[\Override]

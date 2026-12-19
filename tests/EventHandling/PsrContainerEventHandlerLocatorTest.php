@@ -20,7 +20,7 @@ class PsrContainerEventHandlerLocatorTest extends TestCase
         $locator->add('AnotherEvent', 'anotherHandler');
 
         $handlers = $locator->get('TestEvent');
-        $ids = array_map(fn ($handler) => $handler(), $handlers);
+        $ids = array_map(fn (callable $handler) => $handler(), $handlers);
 
         self::assertSame([
             'handler3',

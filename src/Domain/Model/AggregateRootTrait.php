@@ -19,9 +19,6 @@ trait AggregateRootTrait
     )]
     private ?int $lastEventSequenceNumber = null;
 
-    /**
-     * @return mixed
-     */
     abstract public function getId(): mixed;
 
     /**

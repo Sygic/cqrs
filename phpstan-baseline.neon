@@ -67,18 +67,6 @@ parameters:
 			path: tests/CommandHandling/Stubs/DummyCommandHandlerLocator.php
 
 		-
-			rawMessage: 'Method CQRSTest\EventHandling\Stubs\DummyEventHandler::onEventExecutionFailed() has parameter $event with no type specified.'
-			identifier: missingType.parameter
-			count: 1
-			path: tests/EventHandling/Stubs/DummyEventHandler.php
-
-		-
-			rawMessage: 'Property CQRSTest\EventHandling\Stubs\DummyEventHandler::$failureEvent (CQRS\EventHandling\EventExecutionFailed|null) does not accept mixed.'
-			identifier: assign.propertyType
-			count: 1
-			path: tests/EventHandling/Stubs/DummyEventHandler.php
-
-		-
 			rawMessage: 'Match expression does not handle remaining value: string'
 			identifier: match.unhandled
 			count: 1

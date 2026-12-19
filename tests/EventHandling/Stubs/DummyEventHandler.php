@@ -26,7 +26,7 @@ class DummyEventHandler
         throw new SomeException();
     }
 
-    public function onEventExecutionFailed($event): void
+    public function onEventExecutionFailed(?EventExecutionFailed $event): void
     {
         if ($this->throwErrorOnEventExecutionFailed) {
             throw new SomeException();

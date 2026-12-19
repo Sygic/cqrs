@@ -39,7 +39,7 @@ class DoctrineEventPublisher extends SimpleEventPublisher implements EventSubscr
 
     public function postFlush(): void
     {
-        if (empty($this->events)) {
+        if ($this->events === []) {
             return;
         }
 

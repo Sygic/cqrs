@@ -56,12 +56,12 @@ class SimpleEventPublisher implements EventPublisherInterface
      */
     protected function dequeueEvents(): array
     {
-        if (!$this->queue) {
+        if (!$this->queue instanceof EventQueueInterface) {
             return [];
         }
 
         $events = $this->queue->dequeueAllEvents();
-        if ($this->additionalMetadata) {
+        if ($this->additionalMetadata instanceof Metadata) {
             foreach ($events as &$event) {
                 $event = $event->addMetadata($this->additionalMetadata);
             }

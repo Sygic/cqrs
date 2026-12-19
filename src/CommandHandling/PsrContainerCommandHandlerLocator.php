@@ -16,7 +16,6 @@ class PsrContainerCommandHandlerLocator implements CommandHandlerLocatorInterfac
     }
 
     /**
-     * @return callable
      * @throws Exception\CommandHandlerNotFoundException
      */
     #[\Override]

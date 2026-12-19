@@ -88,7 +88,6 @@ class Metadata implements IteratorAggregate, ArrayAccess, Countable, JsonSeriali
 
     /**
      * @param string $offset
-     * @return mixed
      */
     #[\Override]
     public function offsetGet(mixed $offset): mixed

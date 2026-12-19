@@ -10,8 +10,6 @@ interface AggregateRootInterface
 {
     /**
      * Returns the identifier of this aggregate.
-     *
-     * @return mixed
      */
     public function getId(): mixed;
 
