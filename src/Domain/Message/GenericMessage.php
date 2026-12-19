@@ -69,6 +69,9 @@ class GenericMessage implements MessageInterface
         return $this->metadata;
     }
 
+    /**
+     * @return static
+     */
     #[\Override]
     public function addMetadata(Metadata $metadata): MessageInterface
     {

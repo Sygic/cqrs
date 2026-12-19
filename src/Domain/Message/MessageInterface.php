@@ -20,5 +20,8 @@ interface MessageInterface extends JsonSerializable
 
     public function getMetadata(): Metadata;
 
+    /**
+     * @return static
+     */
     public function addMetadata(Metadata $metadata): self;
 }

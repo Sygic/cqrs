@@ -47,15 +47,11 @@ class PsrContainerEventHandlerLocator implements EventHandlerLocatorInterface
      */
     public function add(string $eventType, string $handler, int $priority = 1): void
     {
-        if (!isset($this->handlers[$eventType])) {
-            $this->handlers[$eventType] = [];
-        }
+        $this->handlers[$eventType] ??= [];
 
         $priorityKey = $priority . '.0';
 
-        if (!isset($this->handlers[$eventType][$priorityKey])) {
-            $this->handlers[$eventType][$priorityKey] = [];
-        }
+        $this->handlers[$eventType][$priorityKey] ??= [];
 
         if (in_array($handler, $this->handlers[$eventType][$priorityKey], true)) {
             return;
@@ -120,7 +116,7 @@ class PsrContainerEventHandlerLocator implements EventHandlerLocatorInterface
         krsort($handlers, SORT_NUMERIC);
 
         $eventHandlers = [];
-        foreach ($handlers as $priority => $handlersByPriority) {
+        foreach ($handlers as $handlersByPriority) {
             foreach ($handlersByPriority as $handlerId) {
                 $handler = $this->container->get($handlerId);
 

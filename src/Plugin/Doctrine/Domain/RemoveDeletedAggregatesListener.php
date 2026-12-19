@@ -27,7 +27,7 @@ class RemoveDeletedAggregatesListener implements EventSubscriber
         $entityManager = $event->getObjectManager();
         $uow = $entityManager->getUnitOfWork();
 
-        foreach ($uow->getIdentityMap() as $class => $entities) {
+        foreach ($uow->getIdentityMap() as $entities) {
             foreach ($entities as $entity) {
                 if ($entity instanceof DeletableInterface && $entity->isDeleted()) {
                     $entityManager->remove($entity);
