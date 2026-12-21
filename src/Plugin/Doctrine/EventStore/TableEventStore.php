@@ -13,16 +13,14 @@ use Stringable;
 
 class TableEventStore implements EventStoreInterface
 {
-    private string $table = 'cqrs_event';
+    private readonly string $table;
 
     public function __construct(
         private readonly SerializerInterface $serializer,
         private readonly Connection $connection,
         ?string $table = null
     ) {
-        if (null !== $table) {
-            $this->table = $table;
-        }
+        $this->table = $table ?? 'cqrs_event';
     }
 
     #[\Override]
