@@ -125,7 +125,7 @@ class Metadata implements IteratorAggregate, ArrayAccess, Countable, JsonSeriali
      * Returns a Metadata instance containing values of this, combined with the given additionalMetadata.
      * If any entries have identical keys, the values from the additionalMetadata will take precedence.
      */
-    public function mergedWith(Metadata $additionalMetadata): static
+    public function mergedWith(self $additionalMetadata): static
     {
         $values = array_merge($this->data, $additionalMetadata->data);
 

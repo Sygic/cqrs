@@ -60,7 +60,7 @@ trait EventSourcedAggregateRootTrait
             ));
         }
 
-        $this->$methodName(
+        $this->{$methodName}(
             $eventMessage->getPayload(),
             $eventMessage->getTimestamp(),
             $eventMessage->getMetadata()
