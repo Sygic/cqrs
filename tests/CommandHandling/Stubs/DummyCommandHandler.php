@@ -31,6 +31,13 @@ class DummyCommandHandler
         throw new CommandFailureTestException();
     }
 
+    public function doError(Stubs\DoErrorCommand $command): void
+    {
+        $this->commandBus->dispatch(new Stubs\DoSimpleCommand());
+
+        throw new \TypeError('Command failed');
+    }
+
     public function doSequentialFailure(Stubs\DoSequentialFailureCommand $command): void
     {
         $this->commandBus->dispatch(new Stubs\DoFailureCommand());

@@ -28,6 +28,7 @@ class SequentialCommandBusTest extends TestCase
             Stubs\DoSequentialCommand::class => $this->handler->doSequential(...),
             Stubs\DoFailureCommand::class => $this->handler->doFailure(...),
             Stubs\DoSequentialFailureCommand::class => $this->handler->doSequentialFailure(...),
+            Stubs\DoErrorCommand::class => $this->handler->doError(...),
         ];
 
         $this->transactionManager = new Stubs\DummyTransactionManager();
@@ -80,5 +81,26 @@ class SequentialCommandBusTest extends TestCase
         self::assertEquals(0, $this->transactionManager->rollback);
 
         self::assertEquals(1, $this->eventPublisher->published);
+    }
+
+    public function testItRollbacksTransactionAndStaysUsableAfterError(): void
+    {
+        try {
+            $this->commandBus->dispatch(new Stubs\DoErrorCommand());
+            self::fail('The error was not rethrown');
+        } catch (\TypeError $e) {
+            self::assertSame('Command failed', $e->getMessage());
+        }
+
+        self::assertSame(1, $this->transactionManager->rollback);
+        self::assertSame(0, $this->transactionManager->commit);
+
+        $this->commandBus->dispatch(new Stubs\DoSequentialCommand());
+
+        self::assertSame(1, $this->handler->sequential);
+        // Only the command dispatched by the successful one, not the one queued before the error
+        self::assertSame(1, $this->handler->simple);
+        self::assertSame(1, $this->transactionManager->commit);
+        self::assertSame(1, $this->eventPublisher->published);
     }
 }

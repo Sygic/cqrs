@@ -6,7 +6,7 @@ namespace CQRS\CommandHandling;
 
 use CQRS\CommandHandling\TransactionManager\TransactionManagerInterface;
 use CQRS\EventHandling\Publisher\EventPublisherInterface;
-use Exception;
+use Throwable;
 
 /**
  * Process Commands and pass them to their handlers in sequential order.
@@ -41,10 +41,10 @@ class SequentialCommandBus implements CommandBusInterface
     /**
      * Sequentially execute commands
      *
-     * If an exception occurs in any command it will be put on a stack
-     * of exceptions that is thrown only when all the commands are processed.
+     * If any command throws, the transaction is rolled back, the commands still waiting on the stack are discarded
+     * and the throwable is rethrown. The bus stays usable, it may be shared by many requests of a long-running process.
      *
-     * @throws Exception
+     * @throws Throwable
      */
     #[\Override]
     public function dispatch(object $command): void
@@ -64,7 +64,8 @@ class SequentialCommandBus implements CommandBusInterface
 
             $this->eventPublisher->publishEvents();
             $this->transactionManager->commit();
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
+            $this->commandStack = [];
             $this->transactionManager->rollback();
 
             throw $e;
@@ -72,7 +73,7 @@ class SequentialCommandBus implements CommandBusInterface
     }
 
     /**
-     * @throws Exception
+     * @throws Throwable
      */
     protected function invokeHandler(object $command): void
     {
@@ -82,12 +83,8 @@ class SequentialCommandBus implements CommandBusInterface
             $commandType = $command::class;
             $handler = $this->locator->get($commandType);
             $handler($command);
-        } catch (Exception $e) {
+        } finally {
             $this->executing = false;
-
-            throw $e;
         }
-
-        $this->executing = false;
     }
 }
